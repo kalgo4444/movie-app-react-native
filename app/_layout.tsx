@@ -10,12 +10,17 @@ export default function RootLayout() {
 					name="(home)/index"
 					options={{
 						headerShown: false,
-						title: 'Home'
+						title: 'Home',
+						animation: 'none'
 					}}
 				/>
 				<Stack.Screen
 					name="movies/[id]"
-					options={{ headerShown: false, title: 'Movie Detail' }}
+					options={{
+						headerShown: false,
+						title: 'Movie Detail',
+						animation: 'none'
+					}}
 				/>
 			</Stack>
 		</View>

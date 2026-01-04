@@ -8,7 +8,8 @@ export const API_URL = {
 	trending: `${BASE_URL}/trending/movie/day`,
 	upcoming: `${BASE_URL}/movie/upcoming`,
 	top_rated: `${BASE_URL}/movie/top_rated`,
-	popular: `${BASE_URL}/movie/popular`
+	popular: `${BASE_URL}/movie/popular`,
+	movie_detail: `${BASE_URL}/movie/`
 }
 
 class FetchingMovie {
@@ -30,6 +31,10 @@ class FetchingMovie {
 
 	fetchPopularMovie() {
 		return apiRequest(API_URL.popular)
+	}
+
+	fetchMovieDetail(id: string) {
+		return apiRequest(API_URL.movie_detail + id)
 	}
 }
 
