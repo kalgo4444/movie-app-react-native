@@ -9,7 +9,9 @@ export const API_URL = {
 	upcoming: `${BASE_URL}/movie/upcoming`,
 	top_rated: `${BASE_URL}/movie/top_rated`,
 	popular: `${BASE_URL}/movie/popular`,
-	movie_detail: `${BASE_URL}/movie/`
+	movie_detail: `${BASE_URL}/movie/<id>`,
+	movie_credits: `${BASE_URL}/movie/<id>/credits`,
+	movie_similar: `${BASE_URL}/movie/<id>/similar`
 }
 
 class FetchingMovie {
@@ -34,7 +36,15 @@ class FetchingMovie {
 	}
 
 	fetchMovieDetail(id: string) {
-		return apiRequest(API_URL.movie_detail + id)
+		return apiRequest(API_URL.movie_detail.replace('<id>', id))
+	}
+
+	fetchMovieCredits(id: string) {
+		return apiRequest(API_URL.movie_credits.replace('<id>', id))
+	}
+
+	fetchSimilarMovies(id: string) {
+		return apiRequest(API_URL.movie_similar.replace('<id>', id))
 	}
 }
 
@@ -45,5 +55,5 @@ export function posterPathImageMovie(image_id: string | null, width?: number) {
 }
 
 export function backdropPathImageMovie(image_id: string, width?: number) {
-	return `${IMAGE_BASE_URL}/w${width ? width : 1000}` + image_id
+	return `${IMAGE_BASE_URL}/w${width ? width : 500}` + image_id
 }
