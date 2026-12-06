@@ -1,50 +1,37 @@
-# Welcome to your Expo app 👋
+# Movie App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A small mobile app for discovering movies: browse what's trending, coming soon,
+top rated and popular, then open a movie to read its details.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Home** — auto-playing carousel of trending movies, followed by horizontal
+  rails for upcoming, top rated and popular titles.
+- **Movie details** — full-width backdrop, title, status, release year, runtime,
+  genres and overview. Includes a back button and a favorite toggle.
+- **Loading states** — each screen shows a loader while data is being fetched.
 
-   ```bash
-   npm install
-   ```
+## Screens
 
-2. Start the app
+| Screen | Description |
+| --- | --- |
+| Home | Trending carousel plus the three movie rails |
+| Movie detail | Details for a single movie, opened from any card |
 
-   ```bash
-   npx expo start
-   ```
+## Project layout
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+app/                 routes (home + movie detail)
+components/layout/   home page sections and top menu
+components/screens/  full screen views
+components/ui/       shared pieces (movie card, loader)
+api/                 data fetching and image URL helpers
+const/               API credentials
+types/               movie data shapes
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Notes
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Movie data comes from an external catalog service; its key lives in `const/`.
+- The favorite button is visual only — nothing is persisted yet.
+- The search icon in the top menu is a placeholder.
